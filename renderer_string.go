@@ -66,7 +66,9 @@ func (r *StringRenderer) renderTree(final io.Writer, parent *flex.Node, lastRow 
 		if !ok {
 			r.renderTree(&buf, child, lastRow, color)
 		} else {
-			text := ctx.Text
+			// countLines treats a final newline as a terminator. The layout
+			// already inserts a newline when advancing to the next row.
+			text := strings.TrimSuffix(ctx.Text, "\n")
 			if color {
 				text = styleRender(ctx.Context, text)
 			}
